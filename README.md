@@ -20,6 +20,10 @@ Two things matter when reading any number in this repository:
   nothing about how well any model triages tickets. The scripts deliberately
   include wrong answers, invalid tool calls and a runaway episode so that the
   harness has something to catch.
+- One live run is recorded in `VERIFIED_RESULTS.md`: 2026-12-08, model
+  `claude-sonnet-4-6`, all 40 golden tickets. Team accuracy was 0.85, and every
+  one of the six misses was an escalation that recorded no team. It is a single
+  run on synthetic tickets, so read it as one sample, not a benchmark.
 
 ## How to run
 
@@ -46,7 +50,9 @@ python3 -m triage_agent run --model claude --text "Locked out after a password r
 python3 -m triage_agent record --output fixtures/replay
 ```
 
-`record` and `--model claude` stop with a clear error when the key is missing.
+The live model defaults to `claude-sonnet-4-6`; pass `--claude-model` to use
+another one. `record` and `--model claude` stop with a clear error when the key
+is missing.
 Running `record` over `fixtures/replay` replaces the hand-authored scripts with
 real recordings; after that, replay numbers describe that recorded model run.
 
